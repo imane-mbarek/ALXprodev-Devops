@@ -1,0 +1,27 @@
+# #!/bin/bash
+
+# # File containing the JSON data
+# JSON_FILE="Advanced_shell/data.json"
+
+# # Extract values using jq
+# name=$(jq -r '.name' "$JSON_FILE" | sed 's/.*/\u&/')  # Capitalize first letter
+# height=$(jq -r '.height' "$JSON_FILE" | awk '{printf "%.1f", $1 / 10}')
+# weight=$(jq -r '.weight' "$JSON_FILE" | awk '{printf "%d", $1 / 10}')
+# type=$(jq -r '.types[0].type.name' "$JSON_FILE" | sed 's/.*/\u&/')
+
+# # Display formatted output
+# echo "$name is of type $type, weighs ${weight}kg, and is ${height}m tall."
+#!/bin/bash
+
+# Extract data from data.json using jq
+name=$(jq -r '.name' data.json)
+height=$(jq -r '.height' data.json)
+weight=$(jq -r '.weight' data.json)
+type=$(jq -r '.types[0].type.name' data.json)
+
+# Format the height and weight to match the required output format (e.g., "6kg" instead of "6")
+formatted_height=$(echo "scale=1; $height / 10" | bc)  # Convert height to meters (e.g., from cm to m)
+formatted_weight=$(echo "scale=1; $weight / 10" | bc)  # Convert weight to kilograms (e.g., from hectograms to kg)
+
+# Print the extracted data in the required format
+echo "$name is of type $type, weighs ${formatted_weight}kg, and is ${formatted_height}m tall."
